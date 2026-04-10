@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "name": "Remix: Remix: Remix: Remix: Remix: AMG Executive App Portal",
+=======
+  "name": "Remix: Remix: AMG Executive App Portal",
+>>>>>>> 53b86d06362f0523352185176d05a306b0442c82
   "description": "2025-2026 FDI Project Packs for Institutional FDI and End-Buyer / UHNWI.",
   "requestFramePermissions": []
 }
