@@ -62,7 +62,7 @@ export default function App() {
         <div className="flex-1" />
         
         <div className="w-72 shrink-0 flex justify-end">
-          <div className="flex items-center gap-2 text-[9px] tracking-[0.2em] uppercase text-white/40">
+          <div className="flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-white/40">
             System Online
           </div>
         </div>
@@ -102,9 +102,12 @@ export default function App() {
                 >
                   <div className="relative cursor-pointer group z-20">
                     {/* Simplified Map Marker */}
-                    <div className="relative w-8 h-8 flex items-center justify-center -translate-y-2">
-                      <div className={`absolute inset-0 rounded-full transition-all duration-300 ${isActive ? 'bg-amg-gold/30 animate-ping' : 'bg-transparent'}`} />
-                      <div className={`w-3 h-3 rounded-full transition-all duration-300 relative z-10 ${isActive ? 'bg-amg-gold shadow-[0_0_15px_rgba(222,168,33,1)]' : 'bg-white/60 group-hover:bg-amg-gold'}`} />
+                    <div className="relative w-10 h-10 flex items-center justify-center -translate-y-4">
+                      <div className={`absolute inset-0 rounded-full transition-all duration-300 ${isActive ? 'bg-amg-gold/20 animate-ping' : 'bg-transparent'}`} />
+                      <MapPin
+                        className={`w-8 h-8 transition-all duration-300 relative z-10 ${isActive ? 'text-amg-gold drop-shadow-[0_0_15px_rgba(222,168,33,0.8)] fill-amg-gold/20' : 'text-white/60 group-hover:text-amg-gold'}`}
+                        strokeWidth={isActive ? 2 : 1.5}
+                      />
                     </div>
 
                     {/* Node Label */}
@@ -113,7 +116,7 @@ export default function App() {
                         ? 'border-amg-gold/40 text-amg-gold shadow-[0_8px_30px_rgba(0,0,0,0.8)] opacity-100 translate-y-0' 
                         : 'border-white/10 text-white/60 opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 shadow-lg'
                     }`}>
-                      <span className="font-heading text-[10px] tracking-[0.2em] uppercase">{node.name}</span>
+                      <span className="font-heading text-xs tracking-[0.2em] uppercase">{node.name}</span>
                     </div>
                   </div>
                 </Marker>
@@ -140,8 +143,8 @@ export default function App() {
                   <MapPin className="w-6 h-6 text-[#000000]" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="font-heading text-[11px] tracking-[0.25em] text-amg-gold font-bold uppercase mb-2">Active Zone Intelligence</h3>
-                  <p className="text-[15px] text-white/90 leading-relaxed font-light tracking-wide">{selectedNode.zoneData}</p>
+                  <h3 className="font-heading text-xs tracking-[0.25em] text-amg-gold font-bold uppercase mb-2">Active Zone Intelligence</h3>
+                  <p className="text-base text-white/90 leading-relaxed font-light tracking-wide">{selectedNode.zoneData}</p>
                 </div>
               </div>
             </motion.div>
@@ -162,7 +165,7 @@ export default function App() {
                       setSelectedPackId(pack.id);
                       setExpandedSection(null);
                     }}
-                    className={`relative flex-1 py-3 font-futura rounded-full text-[11px] tracking-[0.15em] uppercase z-10 transition-colors duration-300 ${
+                    className={`relative flex-1 py-3 font-futura rounded-full text-xs tracking-[0.15em] uppercase z-10 transition-colors duration-300 ${
                       selectedPackId === pack.id ? 'text-[#000000]' : 'text-white/40 hover:text-white/80'
                     }`}
                   >
@@ -209,7 +212,7 @@ export default function App() {
                       className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-gradient-to-r from-[#F9D976] to-[#DEA821] border border-white/20 backdrop-blur-xl mb-6 shadow-[0_0_30px_rgba(222,168,33,0.4)]"
                     >
                       <div className="w-2 h-2 rounded-full bg-white animate-pulse shadow-[0_0_15px_rgba(255,255,255,1)]" />
-                      <span className="font-heading text-[10px] tracking-[0.3em] uppercase text-[#000000] font-black">Classified Dossier</span>
+                      <span className="font-heading text-xs tracking-[0.3em] uppercase text-[#000000] font-black">Classified Dossier</span>
                     </motion.div>
                     <h2 className="font-heading text-5xl md:text-6xl tracking-tighter text-white mb-4 drop-shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
                       {selectedPack.name}
@@ -232,12 +235,12 @@ export default function App() {
                 >
                   <div className="absolute top-0 left-0 w-1 h-full bg-amg-gold/50" />
                   
-                  <h3 className="font-heading text-[10px] tracking-[0.3em] text-amg-gold uppercase mb-8 flex items-center gap-3">
+                  <h3 className="font-heading text-xs tracking-[0.3em] text-amg-gold uppercase mb-8 flex items-center gap-3">
                     <Zap className="w-4 h-4" strokeWidth={1.5} /> The Executive Edge
                   </h3>
                   <ul className="space-y-6 relative z-10">
                     {selectedPack.theEdge.map((point, idx) => (
-                      <li key={idx} className="flex items-start gap-4 text-white/70 text-[15px] leading-relaxed font-light">
+                      <li key={idx} className="flex items-start gap-4 text-white/70 text-base leading-relaxed font-light">
                         <div className="w-1.5 h-1.5 rounded-full bg-amg-gold/40 mt-2.5 shrink-0" />
                         <span>{point}</span>
                       </li>
@@ -249,14 +252,14 @@ export default function App() {
                 <div className="flex flex-col items-center justify-center p-12 bg-[#161103] border border-white/[0.05] rounded-[2.5rem] mb-10 relative overflow-hidden">
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amg-gold/5 via-transparent to-transparent opacity-40" />
                   
-                  <span className="font-heading text-[9px] tracking-[0.3em] text-white/30 uppercase mb-8 relative z-10">Contextual Data Matrix</span>
+                  <span className="font-heading text-[11px] tracking-[0.3em] text-white/30 uppercase mb-8 relative z-10">Contextual Data Matrix</span>
                   
                   <div className="flex p-1 bg-[#000000] border border-white/5 rounded-full relative w-full max-w-md z-10">
                     {['INSTITUTIONAL', 'RETAIL'].map((t) => (
                       <button
                         key={t}
                         onClick={() => setView(t as ViewType)}
-                        className={`relative flex-1 py-3 font-heading rounded-full text-[10px] font-bold tracking-[0.25em] uppercase z-10 transition-all duration-500 ${
+                        className={`relative flex-1 py-3 font-heading rounded-full text-xs font-bold tracking-[0.25em] uppercase z-10 transition-all duration-500 ${
                           view === t ? 'text-[#000000]' : 'text-white/30 hover:text-white/60'
                         }`}
                       >
@@ -289,7 +292,7 @@ export default function App() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.1 }}
                           key={idx} 
-                          className="flex items-start gap-4 text-white/80 text-[15px] leading-relaxed font-light"
+                          className="flex items-start gap-4 text-white/80 text-base leading-relaxed font-light"
                         >
                           <CheckCircle2 className="w-5 h-5 text-amg-gold shrink-0 mt-0.5" strokeWidth={1.5} />
                           <span>{point}</span>
@@ -319,9 +322,9 @@ export default function App() {
                             <div className="w-8 h-8 rounded bg-white/5 flex items-center justify-center border border-white/10">
                               <XCircle className="w-4 h-4" strokeWidth={1.5} />
                             </div>
-                            <span className="font-heading text-[10px] tracking-[0.2em] uppercase">Competitor Flaw</span>
+                            <span className="font-heading text-xs tracking-[0.2em] uppercase">Competitor Flaw</span>
                           </div>
-                          <p className="text-[15px] text-white/60 leading-relaxed font-light border-l-2 border-white/10 pl-5">
+                          <p className="text-base text-white/60 leading-relaxed font-light border-l-2 border-white/10 pl-5">
                             {selectedPack.killScreen.competitorWeakness}
                           </p>
                         </div>
@@ -332,9 +335,9 @@ export default function App() {
                             <div className="w-8 h-8 rounded bg-gradient-to-br from-[#F9D976] to-[#DEA821] flex items-center justify-center border border-white/10 shadow-lg">
                               <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
                             </div>
-                            <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-amg-gold">AMG Advantage</span>
+                            <span className="font-heading text-xs tracking-[0.2em] uppercase text-amg-gold">AMG Advantage</span>
                           </div>
-                          <p className="text-[15px] text-white/90 leading-relaxed font-light border-l-2 border-amg-gold/30 pl-5">
+                          <p className="text-base text-white/90 leading-relaxed font-light border-l-2 border-amg-gold/30 pl-5">
                             {selectedPack.killScreen.amgAdvantage}
                           </p>
                         </div>
@@ -345,7 +348,7 @@ export default function App() {
 
                 {/* E. ACTION FOOTER */}
                 <div className="pt-8 border-t border-white/[0.05]">
-                  <button className="btn primary w-full py-6 px-10 flex items-center justify-center gap-6 text-[11px] tracking-[0.3em] group shadow-[0_10px_40px_rgba(166,124,0,0.4)]">
+                  <button className="btn primary w-full py-6 px-10 flex items-center justify-center gap-6 text-xs tracking-[0.3em] group shadow-[0_10px_40px_rgba(166,124,0,0.4)]">
                     <span className="font-black">Greenlight: Initiate Dubai SPV for {selectedPack.name}</span>
                     <ArrowRight className="w-6 h-6 group-hover:translate-x-3 transition-transform duration-500" strokeWidth={1.5} />
                   </button>
@@ -384,7 +387,7 @@ function Badge({ icon, text }: { icon: ReactNode, text: string }) {
   return (
     <div className="flex items-center gap-2 bg-white/[0.03] border border-white/[0.08] px-4 py-2 rounded-full shrink-0 shadow-sm">
       <div className="text-amg-gold">{icon}</div>
-      <span className="font-heading text-[9px] tracking-[0.2em] text-white/60 uppercase">{text}</span>
+      <span className="font-heading text-[11px] tracking-[0.2em] text-white/60 uppercase">{text}</span>
     </div>
   );
 }
@@ -398,7 +401,7 @@ function StatCard({ label, value, highlight = false, delay = 0 }: { label: strin
       className={`relative p-8 rounded-[2rem] overflow-hidden group ${highlight ? 'bg-amg-gold/[0.08] border-amg-gold/40' : 'bg-[#161103] border-white/[0.05]'} border transition-all duration-700 hover:border-white/20`}
     >
       <div className={`absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent ${highlight ? 'via-amg-gold' : 'via-white/20'} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000`} />
-      <span className="font-heading block text-[10px] tracking-[0.4em] text-white/20 uppercase mb-4 font-bold transition-colors duration-500 group-hover:text-white/40">{label}</span>
+      <span className="font-heading block text-xs tracking-[0.4em] text-white/20 uppercase mb-4 font-bold transition-colors duration-500 group-hover:text-white/40">{label}</span>
       <span className={`block font-mono tracking-tighter ${highlight ? 'text-amg-gold text-5xl font-black drop-shadow-[0_0_15px_rgba(222,168,33,0.3)]' : 'text-white text-4xl font-extralight opacity-80 group-hover:opacity-100 transition-opacity duration-500'}`}>{value}</span>
     </motion.div>
   );
@@ -415,7 +418,7 @@ function Accordion({ title, isOpen, onClick, children, icon }: { title: string, 
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ${isOpen ? 'bg-amg-gold text-[#000000]' : 'bg-white/[0.02] border border-white/[0.05] text-amg-gold'}`}>
             {icon}
           </div>
-          <span className={`font-heading text-[11px] tracking-[0.25em] uppercase transition-colors duration-500 ${isOpen ? 'text-white font-bold' : 'text-white/50'}`}>{title}</span>
+          <span className={`font-heading text-xs tracking-[0.25em] uppercase transition-colors duration-500 ${isOpen ? 'text-white font-bold' : 'text-white/50'}`}>{title}</span>
         </div>
         <div className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-500 ${isOpen ? 'rotate-180 bg-amg-gold border-amg-gold text-[#000000]' : 'bg-transparent border-white/10 text-white/30'}`}>
           <ChevronDown className="w-5 h-5" />
