@@ -44,12 +44,6 @@ export default function App() {
   return (
     <div className="h-screen w-full bg-[#161103] text-white font-sans flex flex-col overflow-hidden selection:bg-amg-gold/30 relative">
       
-      {/* Global Noise Texture Overlay for Elite Depth */}
-      <div 
-        className="absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-screen z-50" 
-        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}
-      />
-
       {/* SECTION 1: GLOBAL HEADER */}
       <header className="h-20 shrink-0 border-b border-white/[0.05] bg-[#000000]/90 backdrop-blur-2xl flex items-center px-8 z-40 relative">
         {/* Logo */}
@@ -65,27 +59,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Ticker */}
-        <div className="flex-1 flex items-center justify-center overflow-hidden mask-edges">
-          <div className="flex items-center gap-6 animate-ticker whitespace-nowrap">
-            <span className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mr-2 flex items-center gap-2">
-              <Activity className="w-3.5 h-3.5 text-amg-gold" strokeWidth={1.5} /> The AMG Domination Moat:
-            </span>
-            <Badge icon={<Globe className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Dubai SPV Liquid Exit" />
-            <Badge icon={<Shield className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Pre-Cleared VNA Guarantees" />
-            <Badge icon={<Maximize className="w-3.5 h-3.5" strokeWidth={1.5} />} text="The 4:1 Spatial Ratio" />
-            <Badge icon={<TrendingUp className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Capped Syndic OPEX" />
-            {/* Duplicate for seamless loop */}
-            <Badge icon={<Globe className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Dubai SPV Liquid Exit" />
-            <Badge icon={<Shield className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Pre-Cleared VNA Guarantees" />
-            <Badge icon={<Maximize className="w-3.5 h-3.5" strokeWidth={1.5} />} text="The 4:1 Spatial Ratio" />
-            <Badge icon={<TrendingUp className="w-3.5 h-3.5" strokeWidth={1.5} />} text="Capped Syndic OPEX" />
-          </div>
-        </div>
+        <div className="flex-1" />
         
         <div className="w-72 shrink-0 flex justify-end">
           <div className="flex items-center gap-2 text-[9px] tracking-[0.2em] uppercase text-white/40">
-            <div className="w-1.5 h-1.5 rounded-full bg-amg-gold animate-pulse" />
             System Online
           </div>
         </div>
@@ -124,53 +101,10 @@ export default function App() {
                   }}
                 >
                   <div className="relative cursor-pointer group z-20">
-                    {/* Targeting Reticle */}
-                    <div className="relative w-20 h-20 flex items-center justify-center -translate-y-4">
-                      {/* Localized Radar Sweep */}
-                      {isActive && (
-                        <motion.div 
-                          initial={{ opacity: 0, scale: 0.5, rotate: 0 }}
-                          animate={{ opacity: 0.4, scale: 1, rotate: 360 }}
-                          transition={{ 
-                            opacity: { duration: 1 },
-                            scale: { duration: 1, ease: "easeOut" },
-                            rotate: { duration: 8, repeat: Infinity, ease: "linear" }
-                          }}
-                          className="absolute inset-[-100px] origin-center pointer-events-none mix-blend-screen z-0"
-                        >
-                          <div className="w-1/2 h-1/2 bg-gradient-to-br from-amg-gold/0 via-amg-gold/20 to-amg-gold/60 rounded-tl-full border-l-2 border-t-2 border-amg-gold/50 shadow-[inset_0_0_30px_rgba(222,168,33,0.2)]" />
-                        </motion.div>
-                      )}
-
-                      {/* Outer Spin */}
-                      <div className={`absolute inset-0 border border-dashed rounded-full transition-all duration-1000 ${isActive ? 'border-amg-gold/80 animate-[spin_8s_linear_infinite]' : 'border-white/10 group-hover:border-amg-gold/30'}`} />
-                      
-                      {/* Corner Brackets (HUD Style) */}
-                      <div className={`absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 transition-colors duration-500 ${isActive ? 'border-amg-gold' : 'border-white/20'}`} />
-                      <div className={`absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 transition-colors duration-500 ${isActive ? 'border-amg-gold' : 'border-white/20'}`} />
-                      <div className={`absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 transition-colors duration-500 ${isActive ? 'border-amg-gold' : 'border-white/20'}`} />
-                      <div className={`absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 transition-colors duration-500 ${isActive ? 'border-amg-gold' : 'border-white/20'}`} />
-
-                      {/* Inner Ring */}
-                      <div className={`absolute inset-4 border rounded-full transition-all duration-700 ${isActive ? 'border-amg-gold/90 scale-100 bg-amg-gold/10 backdrop-blur-md' : 'border-white/20 scale-75 group-hover:scale-90 bg-black/40 backdrop-blur-sm'}`} />
-                      
-                      {/* Core Dot */}
-                      <div className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${isActive ? 'bg-amg-gold shadow-[0_0_25px_rgba(222,168,33,1)]' : 'bg-white/40 group-hover:bg-amg-gold/70'}`} />
-                      
-                      {/* Scanning Line */}
-                      {isActive && (
-                        <motion.div 
-                          animate={{ 
-                            top: ['20%', '80%', '20%'],
-                            opacity: [0.4, 0.8, 0.4]
-                          }}
-                          transition={{ 
-                            top: { duration: 2, repeat: Infinity, ease: "linear" },
-                            opacity: { duration: 1, repeat: Infinity, ease: "easeInOut" }
-                          }}
-                          className="absolute left-4 right-4 h-[1px] bg-amg-gold shadow-[0_0_10px_rgba(222,168,33,0.8)] z-10"
-                        />
-                      )}
+                    {/* Simplified Map Marker */}
+                    <div className="relative w-8 h-8 flex items-center justify-center -translate-y-2">
+                      <div className={`absolute inset-0 rounded-full transition-all duration-300 ${isActive ? 'bg-amg-gold/30 animate-ping' : 'bg-transparent'}`} />
+                      <div className={`w-3 h-3 rounded-full transition-all duration-300 relative z-10 ${isActive ? 'bg-amg-gold shadow-[0_0_15px_rgba(222,168,33,1)]' : 'bg-white/60 group-hover:bg-amg-gold'}`} />
                     </div>
 
                     {/* Node Label */}
@@ -190,12 +124,6 @@ export default function App() {
           {/* Map Overlay Gradients & Effects */}
           <div className="absolute inset-0 bg-gradient-to-br from-[#000000]/80 via-transparent to-[#000000]/90 pointer-events-none" />
           
-          {/* High-Tech Grid Overlay */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
-
-          {/* HUD Scanlines Overlay */}
-          <div className="absolute inset-0 pointer-events-none opacity-[0.05] z-10" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 3px)' }} />
-
           {/* Zone Data Overlay (Classified Dossier Style) */}
           <AnimatePresence mode="wait">
             <motion.div 
@@ -429,18 +357,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* Global CSS for Ticker Animation */}
+      {/* Global Scrollbar CSS */}
       <style dangerouslySetInnerHTML={{__html: `
-        @keyframes ticker {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-ticker {
-          animation: ticker 30s linear infinite;
-        }
-        .mask-edges {
-          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
         .custom-scrollbar::-webkit-scrollbar {
           width: 8px;
         }
