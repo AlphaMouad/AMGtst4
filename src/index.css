@@ -68,14 +68,6 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-
-    --animate-ticker: ticker 40s linear infinite;
-    --animate-spin-slow: spin 12s linear infinite;
-
-    @keyframes ticker {
-        from { transform: translateX(0); }
-        to { transform: translateX(-50%); }
-    }
 }
 
 :root {
@@ -165,7 +157,7 @@
   .btn.primary {
     background: linear-gradient(135deg, #F9D976 0%, #DEA821 45%, #A67C00 100%);
     color: #000000;
-    box-shadow: 0 10px 25px -5px rgba(166, 124, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 14px 0 rgba(222, 168, 33, 0.39);
     border: none;
     font-weight: 800;
   }
@@ -181,8 +173,7 @@
   }
   
   .btn.primary:hover {
-    background: linear-gradient(135deg, #DEA821 0%, #A67C00 100%);
-    box-shadow: 0 15px 30px -5px rgba(166, 124, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 0 6px 20px 0 rgba(222, 168, 33, 0.39);
     transform: translateY(-2px);
   }
 
